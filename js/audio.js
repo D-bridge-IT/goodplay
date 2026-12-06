@@ -111,6 +111,7 @@
     chess: 'bach', sudoku: 'satie', solitaire: 'mozart', wordle: 'traumerei', nonogram: 'clair',
     checkers: 'canon', connect4: 'elise', mines: 'chopin', g2048: 'canon', blocks: 'elise',
     platformer: 'mozart', explorer: 'canon', deepsea: 'clair',
+    match3: 'elise', bubbles: 'satie', merge: 'canon', diceboard: 'mozart', mahjong: 'clair', wordsearch: 'traumerei', snake: 'bach',
     obby: 'mozart', tower: 'mozart', garden: 'satie', pets: 'elise', island: 'canon',
     pfoten: 'traumerei', projekt: 'bach', doktorquiz: 'bach', kleinstadt: 'mozart', wortbruecke: 'traumerei', waldklicker: 'canon'
   };

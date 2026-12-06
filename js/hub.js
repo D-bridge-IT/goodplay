@@ -99,15 +99,18 @@
         <div class="row between mt"><b>${State.fmtEuro(pom.raised)} · ${pomPct} %</b>${Games[PROJECT_GAME] ? `<button class="btn btn-amber btn-sm" data-game="${PROJECT_GAME}">🧱 ${t('join_build')}</button>` : ''}</div>
       </div>
       ${(() => {
+        const casual = Games.list.filter(g => g.cat === 'casual');
         const adv = Games.list.filter(g => g.cat === 'adventure');
-        const top = Games.list.filter(g => g.tier === 'top' && g.cat !== 'adventure');
-        const T = { adv: { de: 'Abenteuer', en: 'Adventures', ru: 'Приключения', uk: 'Пригоди' }, top: { de: 'Klassiker', en: 'Classics', ru: 'Классика', uk: 'Класика' } };
-        return (adv.length ? `<div class="section-title"><h2>🗺️ ${esc(L(T.adv))}</h2><span class="small muted">${adv.length}</span></div>${adv.map(featureCard).join('')}` : '')
-          + (top.length ? `<div class="section-title"><h2>🔥 ${esc(L(T.top))}</h2><span class="small muted">${top.length}</span></div><div class="h-scroll">${top.map(featureCard).join('')}</div>` : '');
+        const top = Games.list.filter(g => g.tier === 'top' && g.cat !== 'adventure' && g.cat !== 'casual');
+        const T = { casual: { de: 'Beliebt', en: 'Popular', ru: 'Популярное', uk: 'Популярне' }, adv: { de: 'Abenteuer', en: 'Adventures', ru: 'Приключения', uk: 'Пригоди' }, top: { de: 'Klassiker', en: 'Classics', ru: 'Классика', uk: 'Класика' } };
+        const strip = (icon, key, list) => list.length ? `<div class="section-title"><h2>${icon} ${esc(L(T[key]))}</h2><span class="small muted">${list.length}</span></div><div class="h-scroll">${list.map(featureCard).join('')}</div>` : '';
+        return strip('⭐', 'casual', casual)
+          + (adv.length ? `<div class="section-title"><h2>🗺️ ${esc(L(T.adv))}</h2><span class="small muted">${adv.length}</span></div>${adv.map(featureCard).join('')}` : '')
+          + strip('🔥', 'top', top);
       })()}
-      <div class="section-title"><h2>🧠 ${t('mini_games')}</h2><span class="small muted">${Games.list.filter(g => g.tier !== 'top' && g.cat !== 'adventure').length}</span></div>
+      <div class="section-title"><h2>🧠 ${t('mini_games')}</h2><span class="small muted">${Games.list.filter(g => g.tier !== 'top' && !g.cat).length}</span></div>
       <div class="grid-games" id="game-grid">
-        ${Games.list.filter(g => g.tier !== 'top' && g.cat !== 'adventure').map(g => `
+        ${Games.list.filter(g => g.tier !== 'top' && !g.cat).map(g => `
           <button class="game-card" data-game="${g.id}">
             <span class="art">${thumbOf(g)}</span>
             <b>${esc(L(g.name))}</b>
