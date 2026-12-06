@@ -89,3 +89,7 @@
   .gk { gap: 8px; padding-bottom: 4px; }
   .screen.game { padding-bottom: 4px; }
 }
+@media (max-height: 820px) {
+  .mg.gk, .db.gk, .ws.gk { gap: 6px; }
+  .mg .gk-tools .gk-btn, .db .gk-tools .gk-btn, .ws .gk-tools .gk-btn { padding: 8px 6px; }
+}

@@ -1,0 +1,94 @@
+/* Tierpaare — Mahjong solitaire. Prefix: .mj- */
+
+.mj .gk-top { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.mj .gk-top .gk-seg { grid-column: 1 / -1; }
+.mj-lvbtn {
+  display: flex; align-items: center; gap: 10px; border: 0; cursor: pointer; text-align: left; font: inherit; color: var(--gk-ink);
+  background: var(--gk-surface); border-radius: 14px; padding: 6px 10px 6px 8px; box-shadow: var(--gk-shadow); min-width: 0;
+  transition: transform .1s;
+}
+.mj-lvbtn:active { transform: scale(.97); }
+.mj-lvmini { display: grid; place-items: center; width: 44px; height: 32px; border-radius: 9px; background: #fdf2f8; flex: none; }
+.mj-lvmini svg { display: block; }
+.mj-lvtxt { display: grid; gap: 1px; min-width: 0; }
+.mj-lvtxt b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mj-lvtxt small { font-size: 11.5px; color: var(--gk-muted); white-space: nowrap; }
+.mj-lvtxt i { font-style: normal; color: var(--gk-gold); letter-spacing: 1px; }
+.mj-chev { margin-left: auto; color: var(--gk-muted); font-size: 20px; line-height: 1; }
+.mj-iconbtn {
+  width: 40px; height: 44px; border: 0; border-radius: 14px; cursor: pointer; background: var(--gk-surface); box-shadow: var(--gk-shadow);
+  font-weight: 800; font-size: 17px; color: var(--gk-accent); flex: none;
+}
+
+/* ---------- table ---------- */
+.mj-boardwrap { background: transparent !important; box-shadow: none !important; }
+.mj-view {
+  position: relative; width: 100%; height: clamp(280px, calc(100dvh - 405px), 560px); overflow: hidden; touch-action: none; border-radius: var(--gk-radius);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 60%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .06) 0 6px, rgba(255, 255, 255, 0) 6px 12px),
+    linear-gradient(165deg, #f7cfe0 0%, #efb3cd 55%, #e59dbf 100%);
+  box-shadow: 0 14px 30px rgba(190, 24, 93, .18), 0 3px 8px rgba(190, 24, 93, .12), inset 0 2px 0 rgba(255, 255, 255, .5), inset 0 -3px 0 rgba(120, 20, 60, .12);
+  cursor: grab;
+}
+.mj-view:active { cursor: grabbing; }
+.mj-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.mj-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 5; }
+.mj-zoom button {
+  width: 34px; height: 34px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .85); color: #7a1f4d; font-size: 18px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15); backdrop-filter: blur(4px); display: grid; place-items: center; line-height: 1;
+}
+.mj-zoom button:active { transform: scale(.94); }
+
+/* ---------- tiles (2.5D: lit face, right and bottom side faces, drop shadow) ---------- */
+.mj-tile {
+  position: absolute; width: 44px; height: 58px; border-radius: 6px; box-sizing: border-box;
+  background: linear-gradient(160deg, #f3ece0 0%, #e6dccb 100%);
+  box-shadow:
+    3px 0 0 #c9b49a, 5px 0 0 #b89d80,
+    0 3px 0 #c2a98a, 0 6px 0 #a88c6c,
+    5px 6px 0 #9c8062,
+    7px 9px 10px rgba(80, 40, 20, .32);
+  transform-origin: 50% 50%;
+  transition: background .18s, box-shadow .18s, filter .18s;
+  cursor: pointer;
+}
+.mj-tile::before { content: ''; position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 1px 0 0 rgba(255, 255, 255, .5), inset 0 -1px 0 rgba(0, 0, 0, .06); pointer-events: none; }
+.mj-tile svg { position: absolute; left: 3px; top: 3px; width: 38px; height: 52px; display: block; opacity: .78; transition: opacity .18s; }
+.mj-tile.free { background: linear-gradient(160deg, #ffffff 0%, #fbf6ec 100%); }
+.mj-tile.free svg { opacity: 1; }
+.mj-tile.sel {
+  background: linear-gradient(160deg, #fff7d6 0%, #ffe9a8 100%);
+  box-shadow:
+    3px 0 0 #d9b86a, 5px 0 0 #c9a556, 0 3px 0 #d2b063, 0 6px 0 #b8954a, 5px 6px 0 #ab8840,
+    0 0 0 3px #f59e0b, 0 0 18px 4px rgba(245, 158, 11, .55), 7px 9px 10px rgba(80, 40, 20, .32);
+  transform: translate(-2px, -3px);
+  animation: mjSel .9s ease-in-out infinite alternate;
+}
+@keyframes mjSel { from { filter: brightness(1); } to { filter: brightness(1.08); } }
+.mj-tile.hint {
+  animation: mjHint .55s ease-in-out infinite alternate;
+  box-shadow: 3px 0 0 #c9b49a, 5px 0 0 #b89d80, 0 3px 0 #c2a98a, 0 6px 0 #a88c6c, 5px 6px 0 #9c8062, 0 0 0 3px #4f46e5, 0 0 18px 5px rgba(79, 70, 229, .55), 7px 9px 10px rgba(80, 40, 20, .32);
+}
+@keyframes mjHint { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+.mj-tile.flying { z-index: 99999 !important; pointer-events: none; }
+
+/* ---------- level picker ---------- */
+.mj-lvgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 60dvh; overflow: auto; padding: 2px; }
+.mj-lv {
+  display: grid; justify-items: center; gap: 2px; border: 2px solid transparent; border-radius: 14px; padding: 8px 4px 6px; background: #fdf2f8; cursor: pointer; font: inherit; color: var(--gk-ink); position: relative;
+  transition: transform .1s, border-color .15s;
+}
+.mj-lv:active { transform: scale(.96); }
+.mj-lv.on { border-color: var(--gk-accent); background: var(--gk-accent-soft); }
+.mj-lv.done::after { content: '✓'; position: absolute; right: 6px; top: 4px; font-size: 11px; font-weight: 800; color: var(--gk-good); }
+.mj-lv svg { display: block; }
+.mj-lv b { font-size: 12px; text-align: center; line-height: 1.15; }
+.mj-lv small { font-size: 11px; color: var(--gk-muted); }
+.mj-lv small i { font-style: normal; color: var(--gk-gold); }
+.mj-lv em { font-style: normal; font-size: 10.5px; color: var(--gk-accent); font-variant-numeric: tabular-nums; }
+
+.mj .gk-btn small { font-size: 10.5px; color: var(--gk-muted); font-weight: 600; }
+.mj-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) { .mj-tile.sel, .mj-tile.hint { animation: none; } }

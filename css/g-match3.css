@@ -1,0 +1,53 @@
+/* Beerenwald (match-3) — .m3- */
+.m3 .gk-board.m3-wrap, .m3 .gk-board.m3-mapwrap { background: transparent; box-shadow: none; padding: 0; overflow: visible; }
+
+/* stage */
+.m3-stage { position: relative; width: 100%; border-radius: 22px; padding: 8px; background: linear-gradient(160deg, #e3f6e6 0%, #bfe4c9 55%, #93cfa6 100%); box-shadow: var(--gk-shadow), inset 0 0 0 1px rgba(255,255,255,.6); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.m3-stage::before { content: ''; position: absolute; inset: 0; border-radius: 22px; background: radial-gradient(300px 120px at 20% -10%, rgba(255,255,255,.55), transparent 70%); pointer-events: none; }
+.m3-canvaswrap { position: relative; border-radius: 16px; }
+.m3-canvas { display: block; border-radius: 16px; touch-action: none; cursor: pointer; }
+.m3-goals { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; min-height: 40px; z-index: 1; }
+.m3-g { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,.85); border-radius: 999px; padding: 2px 10px 2px 2px; box-shadow: 0 2px 6px rgba(20,50,30,.12); font-weight: 800; font-size: 14px; color: var(--gk-ink); transition: transform .25s, background .25s; }
+.m3-g canvas { width: 32px; height: 32px; display: block; }
+.m3-g.done { background: var(--gk-good-soft); color: var(--gk-good); }
+.m3-combo { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; overflow: hidden; }
+.m3-combo-txt { font-weight: 900; font-size: 34px; letter-spacing: -.5px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.18), 0 6px 18px rgba(0,0,0,.25); animation: m3Combo 1s cubic-bezier(.2,1.2,.3,1) both; -webkit-text-stroke: 1px rgba(60,30,80,.35); }
+.m3-combo-txt.c1 { color: #ffe08a; } .m3-combo-txt.c2 { color: #ff9ac8; font-size: 38px; } .m3-combo-txt.c3 { color: #a8e0ff; font-size: 42px; } .m3-combo-txt.c4 { color: #ffd54f; font-size: 46px; }
+@keyframes m3Combo { 0% { transform: scale(.4) rotate(-6deg); opacity: 0 } 25% { transform: scale(1.15) rotate(2deg); opacity: 1 } 60% { transform: scale(1); opacity: 1 } 100% { transform: scale(1.05) translateY(-30px); opacity: 0 } }
+.m3-shake { animation: m3Shake .3s ease; } .m3-shake-big { animation: m3ShakeBig .45s ease; }
+@keyframes m3Shake { 0%,100% { transform: translate(0,0) } 25% { transform: translate(-4px,2px) } 50% { transform: translate(4px,-2px) } 75% { transform: translate(-2px,-3px) } }
+@keyframes m3ShakeBig { 0%,100% { transform: translate(0,0) } 20% { transform: translate(-8px,4px) rotate(-.4deg) } 40% { transform: translate(7px,-5px) } 60% { transform: translate(-5px,-4px) rotate(.4deg) } 80% { transform: translate(4px,3px) } }
+
+/* tools */
+.m3 .gk-btn.m3-tool small { font-size: 11px; font-weight: 800; color: var(--gk-accent); background: var(--gk-accent-soft); border-radius: 999px; padding: 0 6px; }
+.m3 .gk-btn.m3-tool.on { background: var(--gk-accent); color: #fff; }
+.m3 .gk-btn.m3-tool.on small { background: rgba(255,255,255,.25); color: #fff; }
+.m3 .gk-tools .gk-btn { padding: 9px 4px; font-size: 11.5px; }
+
+/* level map */
+.m3-map { position: relative; width: 100%; height: clamp(300px, calc(100dvh - 330px), 520px); overflow-y: auto; overflow-x: hidden; border-radius: 22px; box-shadow: var(--gk-shadow); background: #a9dcb6; scrollbar-width: none; outline: none; }
+.m3-map::-webkit-scrollbar { display: none; }
+.m3-mapsvg { display: block; }
+.m3-node { cursor: pointer; }
+.m3-node .bg { fill: #fff; stroke: #c99a63; stroke-width: 3; }
+.m3-node .halo { fill: transparent; }
+.m3-node .num { font: 800 15px var(--font, sans-serif); fill: #17202b; text-anchor: middle; dominant-baseline: middle; }
+.m3-node .stars text { font-size: 12px; fill: #cdd3dc; text-anchor: middle; }
+.m3-node .stars text.on { fill: #f59e0b; }
+.m3-node.done .bg { fill: #dcfce7; stroke: #16a34a; }
+.m3-node.cur .bg { fill: #4f46e5; stroke: #fff; } .m3-node.cur .num { fill: #fff; }
+.m3-node.cur .halo { fill: rgba(79,70,229,.25); animation: m3Halo 1.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes m3Halo { 0%,100% { transform: scale(.9); opacity: .6 } 50% { transform: scale(1.15); opacity: 1 } }
+.m3-node.lock { cursor: default; } .m3-node.lock .bg { fill: #e5e7eb; stroke: #b7bec8; } .m3-node.lock .num { fill: #8a93a0; } .m3-node .lk { font-size: 12px; text-anchor: middle; }
+.m3-node:not(.lock):hover .bg, .m3-node:focus-visible .bg { stroke-width: 5; }
+
+/* play sheet */
+.m3-sheet { display: grid; gap: 10px; padding: 2px 0 4px; }
+.m3-sheet-goals { display: grid; gap: 6px; }
+.m3-goal { display: flex; align-items: center; gap: 10px; background: var(--gk-accent-soft); border-radius: 14px; padding: 6px 10px; font-weight: 700; font-size: 14px; }
+.m3-goal canvas { width: 40px; height: 40px; display: block; flex: none; }
+.m3-sheet-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--gk-muted); padding: 0 4px; }
+.m3-sheet-row b { color: var(--gk-ink); }
+.m3-sheet-stars { text-align: center; color: #f59e0b; font-size: 26px; letter-spacing: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .m3-combo-txt, .m3-shake, .m3-shake-big, .m3-node.cur .halo { animation: none; } }

@@ -1,0 +1,96 @@
+/* Wortwiese — word search. Prefix: .ws- */
+
+.ws .gk-top { flex-direction: column; align-items: stretch; gap: 8px; }
+.ws-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ws-row .gk-seg { flex: 1 1 auto; }
+.ws-learn { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.ws-learn > span { font-size: 12px; font-weight: 700; color: var(--gk-muted); white-space: nowrap; }
+.ws-learn .gk-seg button { padding: 7px 8px; font-size: 12px; }
+
+/* topic strip */
+.ws-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ws-strip::-webkit-scrollbar { display: none; }
+.ws-chip {
+  flex: 0 0 auto; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left;
+  border: 2px solid transparent; border-radius: 14px; padding: 6px 10px 6px 8px; background: var(--gk-surface); box-shadow: var(--gk-shadow); cursor: pointer; font: inherit; color: var(--gk-ink);
+  scroll-snap-align: center; transition: transform .1s, border-color .15s, background .15s; min-width: 110px;
+}
+.ws-chip:active { transform: scale(.96); }
+.ws-chip i { grid-row: 1 / 3; font-style: normal; font-size: 22px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #ecfdf5; }
+.ws-chip b { font-size: 13px; white-space: nowrap; }
+.ws-chip small { display: flex; gap: 3px; font-size: 10.5px; color: var(--gk-muted); white-space: nowrap; }
+.ws-chip small em { width: 7px; height: 7px; border-radius: 50%; background: #e4e8ee; display: inline-block; }
+.ws-chip small em.ok { background: var(--gk-good); box-shadow: 0 0 0 2px var(--gk-good-soft); }
+.ws-chip.on { border-color: #22c55e; background: #f0fdf4; }
+.ws-chip.ws-daily i { background: #fef3c7; }
+.ws-chip.ws-daily.on { border-color: var(--gk-gold); background: #fffbeb; }
+.ws-chip.ws-daily.done b::after { content: ' ✓'; color: var(--gk-good); }
+
+/* board */
+.ws-boardwrap { background: transparent !important; box-shadow: none !important; gap: 10px !important; }
+.ws-wrap {
+  position: relative; width: 100%; aspect-ratio: 1; touch-action: none; border-radius: var(--gk-radius); padding: 8px; box-sizing: border-box;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 60%), linear-gradient(165deg, #d9f99d 0%, #bbf7d0 50%, #a7f3d0 100%);
+  box-shadow: 0 14px 30px rgba(22, 101, 52, .18), 0 3px 8px rgba(22, 101, 52, .12), inset 0 2px 0 rgba(255, 255, 255, .6), inset 0 -3px 0 rgba(22, 101, 52, .12);
+  user-select: none; -webkit-user-select: none; cursor: crosshair;
+}
+.ws-grid { display: grid; grid-template-columns: repeat(var(--n, 8), 1fr); grid-template-rows: repeat(var(--n, 8), 1fr); gap: 3px; width: 100%; height: 100%; }
+.ws-grid[data-n="12"] { gap: 2px; }
+.ws-cell {
+  display: grid; place-items: center; border-radius: 22%; background: rgba(255, 255, 255, .88); color: #1f3d2b;
+  font-weight: 800; font-size: clamp(13px, 4.2cqw, 22px); line-height: 1; box-shadow: 0 1px 2px rgba(22, 101, 52, .12);
+  transition: transform .12s, background .15s; pointer-events: none;
+}
+.ws-wrap { container-type: inline-size; }
+.ws-grid[data-n="10"] .ws-cell { font-size: clamp(12px, 5.6cqw, 20px); }
+.ws-grid[data-n="12"] .ws-cell { font-size: clamp(11px, 4.8cqw, 18px); }
+.ws-grid[data-n="8"] .ws-cell { font-size: clamp(14px, 7cqw, 26px); }
+.ws-cell.sel { transform: scale(1.12); background: #fff; color: #065f46; }
+.ws-cell.pop { animation: wsPop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes wsPop { 0% { transform: scale(1); } 40% { transform: scale(1.28) rotate(-4deg); } 100% { transform: scale(1); } }
+.ws-cell.hintcell { animation: wsHint .6s ease-in-out infinite alternate; background: #fef3c7; color: #92400e; }
+@keyframes wsHint { from { box-shadow: 0 0 0 2px #f59e0b, 0 0 10px 2px rgba(245, 158, 11, .5); transform: scale(1); } to { box-shadow: 0 0 0 4px #f59e0b, 0 0 18px 6px rgba(245, 158, 11, .7); transform: scale(1.12); } }
+.ws-cell.wave { animation: wsWave .7s ease-in-out both; }
+@keyframes wsWave { 0% { transform: translateY(0); } 40% { transform: translateY(-9px) scale(1.08); background: #fef9c3; } 100% { transform: translateY(0); } }
+
+.ws-overlay { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); pointer-events: none; overflow: visible; mix-blend-mode: multiply; }
+.ws-cap { stroke-width: .76; stroke-linecap: round; fill: none; opacity: .5; }
+.ws-live { stroke: #4f46e5; stroke-width: .8; stroke-linecap: round; opacity: .45; }
+.ws-live.bad { stroke: #e11d48; }
+
+/* word list */
+.ws-words { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 0 2px; }
+.ws-word {
+  position: relative; padding: 5px 11px; border-radius: 999px; background: var(--gk-surface); box-shadow: var(--gk-shadow); font-weight: 700; font-size: 13px; color: var(--gk-ink);
+  border-left: 5px solid var(--c); transition: background .25s, color .25s;
+}
+.ws-word.found { background: var(--c); color: #fff; border-left-color: var(--c); text-decoration: line-through; text-decoration-thickness: 2px; opacity: .85; }
+
+/* word cards after the puzzle */
+.ws-cards-head h3 { margin: 0 0 4px; font-size: 18px; }
+.ws-cards-head p { margin: 0 0 10px; }
+.ws-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 50dvh; overflow: auto; padding: 2px; perspective: 800px; }
+.ws-card { border: 0; background: transparent; padding: 0; cursor: pointer; font: inherit; height: 64px; perspective: 700px; transform-style: preserve-3d; animation: wsCardIn .4s ease both; animation-delay: var(--d); }
+@keyframes wsCardIn { from { opacity: 0; } to { opacity: 1; } }
+.ws-cardin { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4, 0, .2, 1); display: block; }
+.ws-card.flip .ws-cardin { transform: rotateY(180deg); }
+.ws-front, .ws-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; display: grid; place-content: center; gap: 2px; text-align: center; padding: 6px; box-sizing: border-box; }
+.ws-front { background: #fff; border: 2px solid var(--c); color: var(--gk-ink); }
+.ws-back { background: var(--c); color: #fff; transform: rotateY(180deg); }
+.ws-front small, .ws-back small { font-size: 10px; font-weight: 800; letter-spacing: .5px; opacity: .7; }
+.ws-front b, .ws-back b { font-size: 15px; line-height: 1.15; word-break: break-word; }
+
+.ws .gk-btn small { font-size: 10.5px; color: var(--gk-muted); font-weight: 600; }
+
+@media (max-height: 760px) { .ws-wrap { width: min(100%, calc(100dvh - 430px)); margin: 0 auto; min-width: 280px; } }
+@media (prefers-reduced-motion: reduce) { .ws-cell.pop, .ws-cell.wave, .ws-cell.hintcell, .ws-card { animation: none; } }
+
+/* Keep the topic strip inside the column (it is a flex child of .gk-top). */
+.ws .gk-top { display: grid; gap: 8px; min-width: 0; }
+.ws .gk-top > * { min-width: 0; max-width: 100%; }
+.ws-row .gk-seg { flex: 1 1 140px; }
+@media (max-height: 820px) {
+  .ws-row { flex-wrap: nowrap; }
+  .ws-learn > span { display: none; }
+  .ws-row .gk-seg button { padding: 6px 7px; font-size: 12px; }
+}
