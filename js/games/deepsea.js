@@ -1195,7 +1195,7 @@
     function tow(why) {
       if (pauses.has('tow')) return;
       setPause('tow', true); ctx.sound('fail');
-      const partner = ctx.partner ? ctx.partner.name.replace(' (Beispiel)', '') : '';
+      const partner = ctx.partner ? ctx.partner.name : '';
       hud.ov.innerHTML = `<div class="ds-ovc"><div class="ds-ovi">🛟</div><h3>${esc(s('towTitle'))}</h3><p>${esc(s(why === 'hull' ? 'towHull' : 'towBat'))} ${esc(s('towText'))}</p>
         <button class="ds-btn ad" data-a="ad">${esc(s('towAd'))}<small>${esc(s('towAdSub', { p: partner }))}</small></button>
         <button class="ds-btn ghost" data-a="boat">${esc(s('towBoat'))}</button></div>`;

@@ -302,7 +302,7 @@
       const timers = new Set();
       const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (alive) fn(); }, ms); timers.add(id); return id; };
       const wait = ms => new Promise(r => later(r, ms));
-      const partnerName = () => ctx.partner ? ctx.partner.name.replace(' (Beispiel)', '') : '';
+      const partnerName = () => ctx.partner ? ctx.partner.name : '';
 
       const ui = Kit.shell(root, {
         theme: 'ms', top: true, cls: 'ms-board',

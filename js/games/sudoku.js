@@ -522,7 +522,7 @@
       // --- tools ---
       const tUndo = ui.tool(`<span class="ico">${ICON.undo}</span>${Kit.t('undo')}`, () => undo());
       ui.tool(`<span class="ico">${ICON.erase}</span>${s('erase')}`, () => erase());
-      const tNotes = ui.tool(`<span class="ico">${ICON.notes}</span>${s('notes')}<em class="su-sw">OFF</em>`, () => toggleNotes());
+      const tNotes = ui.tool(`<span class="ico">${ICON.notes}</span>${s('notes')}<em class="su-sw">○</em>`, () => toggleNotes());
       const tHint = ui.tool(`<span class="ico">${ICON.hint}</span>${Kit.t('hint')}<em class="su-cnt"></em>`, () => hint());
       ui.tool(`<span class="ico">${ICON.fresh}</span>${Kit.t('newGame')}`, () => {
         if (inProgress()) Kit.confirm(Kit.t('confirmNew'), () => newGame(D.diff)); else newGame(D.diff);
@@ -651,7 +651,7 @@
         }
         pad.classList.toggle('notes', notesMode);
         tNotes.classList.toggle('on', notesMode);
-        tNotes.querySelector('.su-sw').textContent = notesMode ? 'ON' : 'OFF';
+        tNotes.querySelector('.su-sw').textContent = notesMode ? '●' : '○';
         tUndo.disabled = !G.undo.length || G.done;
         const h = (window.State && State.data.hints) || 0;
         tHint.querySelector('.su-cnt').textContent = h > 0 ? h : '▶';
