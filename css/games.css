@@ -93,3 +93,67 @@
   .mg.gk, .db.gk, .ws.gk { gap: 6px; }
   .mg .gk-tools .gk-btn, .db .gk-tools .gk-btn, .ws .gk-tools .gk-btn { padding: 8px 6px; }
 }
+
+/* ---------- v0.9 Kit result scene (dark glass, rays, popping stars, 3D buttons) ---------- */
+.gkw-modal-back { background: radial-gradient(800px 600px at 50% 35%, rgba(79, 70, 229, .35), rgba(8, 10, 28, .78) 70%); }
+.modal.gkw-modal { position: relative; overflow: hidden; isolation: isolate; color: #fff; max-width: 420px; border-radius: 28px; padding: 22px 20px 20px;
+  background: linear-gradient(170deg, rgba(36, 40, 98, .96), rgba(20, 22, 58, .97) 60%, rgba(16, 46, 40, .97));
+  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  animation: gkwIn .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+@media (max-width: 559px) { .modal.gkw-modal { border-radius: 28px 28px 0 0; } }
+.gkw { position: relative; text-align: center; display: grid; justify-items: center; gap: 8px; padding-top: 4px; }
+.gkw-rays { position: absolute; left: 50%; top: 46px; width: 520px; height: 520px; margin: -260px 0 0 -260px; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(253, 230, 138, .20) 0 9deg, transparent 9deg 22deg);
+  -webkit-mask: radial-gradient(circle, #000 0 18%, transparent 62%); mask: radial-gradient(circle, #000 0 18%, transparent 62%);
+  animation: gkwSpin 18s linear infinite; }
+.gkw-lose .gkw-rays { background: repeating-conic-gradient(from 0deg, rgba(148, 163, 184, .10) 0 9deg, transparent 9deg 22deg); animation-duration: 40s; }
+.gkw-badge { width: 84px; height: 84px; filter: drop-shadow(0 12px 22px rgba(245, 158, 11, .55)); animation: gkwBadge .7s cubic-bezier(.34, 1.56, .64, 1) .05s both, gkwFloat 3s ease-in-out .8s infinite; }
+.gkw-lose .gkw-badge, .gkw-draw .gkw-badge { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .4)); }
+.gkw-badge svg { width: 100%; height: 100%; display: block; }
+.gkw-title { margin: 2px 0 0; font-size: 30px; font-weight: 900; letter-spacing: -.6px; line-height: 1.1;
+  background: linear-gradient(180deg, #fff 20%, #fde68a); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(120, 53, 15, .55)) drop-shadow(0 8px 18px rgba(0, 0, 0, .35)); }
+.gkw-lose .gkw-title { background: linear-gradient(180deg, #fff, #cbd5e1); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35)); }
+.gkw-stars { display: flex; gap: 6px; align-items: flex-end; margin: 4px 0 2px; }
+.gkw-star { width: 52px; height: 52px; display: block; opacity: .22; filter: grayscale(1) brightness(.8); transform: scale(.9); }
+.gkw-star:nth-child(2) { width: 66px; height: 66px; margin-bottom: 8px; }
+.gkw-star svg { width: 100%; height: 100%; display: block; }
+.gkw-star.on.pop { opacity: 1; filter: drop-shadow(0 6px 14px rgba(251, 191, 36, .7)); animation: gkwStar .55s cubic-bezier(.34, 1.8, .64, 1) both; }
+.gkw-quiet .gkw-star.on { opacity: 1; filter: drop-shadow(0 6px 14px rgba(251, 191, 36, .6)); transform: none; }
+.gkw-lines { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 100%; }
+.gkw-lines span { font-size: 14px; font-weight: 600; color: #e0e7ff; background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; padding: 6px 10px; }
+.gkw-reward { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px 18px 8px 14px; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(253, 230, 138, .22), rgba(245, 158, 11, .14)); box-shadow: inset 0 0 0 1px rgba(253, 230, 138, .4); }
+.gkw-reward small { font-size: 12px; font-weight: 700; color: #fde68a; text-transform: uppercase; letter-spacing: .6px; }
+.gkw-reward b { font-size: 28px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+.gkw-reward i { font-style: normal; font-size: 24px; color: #fbbf24; filter: drop-shadow(0 2px 6px rgba(251, 191, 36, .6)); }
+.gkw-partner { margin: 6px 4px 0 !important; font-size: 14px !important; line-height: 1.45; color: #c7d2fe !important; max-width: 340px; }
+.gkw-actions.actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+.gkw-actions .gkw-btn { width: 100%; min-height: 50px; border-radius: 16px; font-size: 16px; font-weight: 800; letter-spacing: .1px; transition: transform .1s, box-shadow .1s, filter .2s; }
+.gkw-actions .gkw-btn:hover { filter: brightness(1.06); }
+.gkw-actions .gkw-btn:active { transform: translateY(4px); }
+.gkw-primary { color: #fff; background: linear-gradient(180deg, #4ade80, #16a34a); box-shadow: 0 5px 0 #166534, 0 14px 26px -10px rgba(22, 163, 74, .8), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.gkw-primary:active { box-shadow: 0 1px 0 #166534, inset 0 1px 0 rgba(255, 255, 255, .45); }
+.gkw-secondary { color: #fff; background: linear-gradient(180deg, #818cf8, #4f46e5); box-shadow: 0 5px 0 #3730a3, 0 14px 26px -12px rgba(79, 70, 229, .8), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.gkw-secondary:active { box-shadow: 0 1px 0 #3730a3; }
+.gkw-ad { color: #4a2a00; background: linear-gradient(180deg, #fde68a, #f59e0b); box-shadow: 0 5px 0 #b45309, 0 14px 26px -12px rgba(245, 158, 11, .8), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.gkw-ad:active { box-shadow: 0 1px 0 #b45309; }
+.gkw-ghost { color: #c7d2fe; background: transparent; min-height: 44px !important; box-shadow: none; }
+@keyframes gkwIn { from { transform: translateY(30px) scale(.92); opacity: 0; } }
+@keyframes gkwSpin { to { transform: rotate(360deg); } }
+@keyframes gkwBadge { from { transform: scale(0) rotate(-20deg); } }
+@keyframes gkwFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes gkwStar { 0% { transform: scale(0) rotate(-35deg); opacity: 0; } 70% { transform: scale(1.25) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+@media (max-height: 700px) { .gkw-badge { width: 60px; height: 60px; } .gkw-title { font-size: 24px; } .gkw-star { width: 40px; height: 40px; } .gkw-star:nth-child(2) { width: 52px; height: 52px; } .gkw-actions .gkw-btn { min-height: 46px; } }
+@media (prefers-reduced-motion: reduce) { .gkw-rays, .gkw-badge { animation: none; } }
+.gkw-meter { width: 100%; max-width: 340px; display: grid; gap: 6px; margin-top: 2px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.gkw-meter-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #e0e7ff; text-align: left; }
+.gkw-meter-top span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gkw-meter-top b { color: #a7f3d0; white-space: nowrap; }
+.gkw-bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; display: block; }
+.gkw-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #34d399, #10b981); box-shadow: 0 0 12px rgba(52, 211, 153, .6); }
+.gkw-actions .gkw-ad { min-height: 44px; font-size: 14.5px; }
+/* Ad reward is secondary to "Weiter": outlined, no 3D lip. */
+.gkw-actions .gkw-ad { color: #fde68a; background: rgba(245, 158, 11, .08); box-shadow: inset 0 0 0 1.5px rgba(253, 230, 138, .55); font-weight: 700; }
+.gkw-actions .gkw-ad:hover { background: rgba(245, 158, 11, .16); }
+.gkw-actions .gkw-ad:active { transform: scale(.98); box-shadow: inset 0 0 0 1.5px rgba(253, 230, 138, .8); }
