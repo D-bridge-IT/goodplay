@@ -16,6 +16,7 @@
     const root = document.getElementById('modal-root');
     const back = document.createElement('div'); back.className = 'modal-backdrop';
     const box = document.createElement('div'); box.className = 'modal';
+    if (opts.cls) { box.classList.add(opts.cls); back.classList.add(opts.cls + '-back'); } // themed dialogs (e.g. Kit.result scene)
     box.innerHTML = (opts.title ? `<h3>${escapeHtml(opts.title)}</h3>` : '') + (opts.html || '');
     const actions = document.createElement('div'); actions.className = 'actions';
     const api = { close() { back.remove(); }, box, actions };
@@ -35,7 +36,6 @@
   // Rewarded ad simulation. Resolves true when the reward was claimed.
   function rewardedAd(meta) {
     return new Promise(resolve => {
-      const partner = State.PARTNERS[meta.partnerId];
       let s = 5; let done = false;
       if (window.Snd) { Snd.duck(true); Snd.sfx('adstart'); }
       const m = modal({
@@ -47,7 +47,6 @@
             <div class="count" id="ad-count">${s}</div>
           </div>
           <p class="small">${escapeHtml(t('ad_sub'))}</p>
-          <p class="small">${escapeHtml(t('ad_math'))}</p>
           ${State.data.consent === 'min' ? `<p class="small">${escapeHtml(t('ad_nonpers'))}</p>` : ''}
         `,
         actions: [{ id: 'cancel', label: t('ad_cancel'), cls: 'btn-ghost', onClick: () => { if (done) return false; clearInterval(iv); if (window.Snd) Snd.duck(false); resolve(false); } }]
@@ -61,9 +60,10 @@
           btn.onclick = () => {
             State.data.adsWatched++;
             State.donate(State.AD_CHARITY_CENTS, { type: 'ad', partnerId: meta.partnerId, gameId: meta.gameId });
+            // Ad policy: the reward is the in-game benefit only; no per-ad charity messaging here.
+            // (Revenue accounting for the Impact page stays internal.)
             m.close(); if (window.Snd) { Snd.duck(false); Snd.sfx('coin'); }
-            if (window.FX) FX.burst(innerWidth / 2, innerHeight * .6, { type: 'hearts', count: 18, spread: 170, gravity: -30, lift: 80 });
-            toast(t('ad_donated', { amt: State.fmtCents(State.AD_CHARITY_CENTS), partner: partner ? partner.name.replace(' (Beispiel)', '') : '' }), 'good');
+            if (window.FX) FX.burst(innerWidth / 2, innerHeight * .6, { type: 'sparks', count: 16, spread: 160, gravity: -30, lift: 80 });
             document.dispatchEvent(new Event('state-changed'));
             resolve(true);
           };

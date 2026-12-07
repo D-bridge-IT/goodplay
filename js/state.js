@@ -5,11 +5,12 @@
     stars: 0, donatedCents: 0, adsWatched: 0, gamesPlayed: 0,
     purchases: [], history: [], perGame: {}, perPartner: {},
     consent: null, ageOk: false, sound: true, music: true, volume: 0.7, avatar: '🦊',
-    adfreeUntil: 0, hints: 2, puzzlesDone: 0, badges: {}
+    adfreeUntil: 0, hints: 2, puzzlesDone: 0, badges: {},
+    a11y: { big: false, hc: false } // "Große Schrift & Kontrast" (welcome dialog + profile)
   };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function load() {
-    try { const raw = localStorage.getItem(KEY); if (raw) return Object.assign(clone(DEFAULT), JSON.parse(raw)); } catch (e) { }
+    try { const raw = localStorage.getItem(KEY); if (raw) { const d = Object.assign(clone(DEFAULT), JSON.parse(raw)); if (!d.a11y || typeof d.a11y !== 'object') d.a11y = { big: false, hc: false }; return d; } } catch (e) { }
     return clone(DEFAULT);
   }
   let data = load();
@@ -42,13 +43,8 @@
   function fmtEuro(cents) {
     return (cents / 100).toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
   }
-  function fmtCents(cents) {
-    if (cents < 100) {
-      const v = Math.round(cents * 10) / 10;
-      return v.toLocaleString(locale(), { maximumFractionDigits: 1 }) + ((LANG === 'ru' || LANG === 'uk') ? ' ц' : ' ct');
-    }
-    return fmtEuro(cents);
-  }
+  // v0.9: amounts are always shown as euros ("0,00 €"); no ambiguous "ct"/"ц" abbreviations.
+  function fmtCents(cents) { return fmtEuro(cents); }
 
   function level() { return Math.floor(Math.sqrt(data.stars / 40)) + 1; }
   function levelProgress() {
