@@ -1,0 +1,170 @@
+{
+  "version": "0.9",
+  "generator": "FLUX 3 Image Klein (black-forest-labs) via NVIDIA API, 28 steps, generated at 768x1360 / 1360x768, cropped and upscaled (Lanczos)",
+  "style": "High-end casual mobile game key art, polished painterly 3D look, vibrant harmonious colours, soft light, depth of field; prompts exclude text, letters, logos, UI, watermarks, brands, people and faces",
+  "credit": "Hintergründe: KI-generiert (FLUX Klein über NVIDIA API), GoodPlay",
+  "files": [
+    {
+      "file": "bubbles_bg_portrait.jpg",
+      "scene": "bubbles_bg",
+      "variant": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 250050,
+      "prompt": "Dreamy pastel flower garden (roses, peonies, tulips) with iridescent soap bubbles and a soft pastel sky, calm centre"
+    },
+    {
+      "file": "bubbles_bg_wide.jpg",
+      "scene": "bubbles_bg",
+      "variant": "wide",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 197098,
+      "prompt": "Dreamy pastel flower garden (roses, peonies, tulips) with iridescent soap bubbles and a soft pastel sky, calm centre"
+    },
+    {
+      "file": "bubbles_map_portrait.jpg",
+      "scene": "bubbles_map",
+      "variant": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 450390,
+      "prompt": "Terraced flower gardens on a hill with a clear stone path winding upward, fountains, rose arches, floating bubbles"
+    },
+    {
+      "file": "diceboard_bg_portrait.jpg",
+      "scene": "diceboard_bg",
+      "variant": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 346648,
+      "prompt": "Tilt-shift miniature Rhine-side town from above: orange/red roofs, church tower, market stalls, blue river with boat, vineyards"
+    },
+    {
+      "file": "diceboard_bg_wide.jpg",
+      "scene": "diceboard_bg",
+      "variant": "wide",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 438511,
+      "prompt": "Tilt-shift miniature Rhine-side town from above: orange/red roofs, church tower, market stalls, blue river with boat, vineyards"
+    },
+    {
+      "file": "hub_hero_portrait.jpg",
+      "scene": "hub_hero",
+      "variant": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 146171,
+      "prompt": "Game-portal hero: floating berries, soap bubbles, dice, mahjong tiles, cards and a cartoon fox over a warm gradient sky with light rays; open space for a headline (left on wide, top on portrait)"
+    },
+    {
+      "file": "hub_hero_wide.jpg",
+      "scene": "hub_hero",
+      "variant": "wide",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 152905,
+      "prompt": "Game-portal hero: floating berries, soap bubbles, dice, mahjong tiles, cards and a cartoon fox over a warm gradient sky with light rays; open space for a headline (left on wide, top on portrait)"
+    },
+    {
+      "file": "mahjong_bg_portrait.jpg",
+      "scene": "mahjong_bg",
+      "variant": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 231876,
+      "prompt": "Serene zen scene: bamboo framing the sides, misty mountains, still lotus pond, jade water and peach sky, calm centre"
+    },
+    {
+      "file": "mahjong_bg_wide.jpg",
+      "scene": "mahjong_bg",
+      "variant": "wide",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 247172,
+      "prompt": "Serene zen scene: bamboo framing the sides, misty mountains, still lotus pond, jade water and peach sky, calm centre"
+    },
+    {
+      "file": "match3_bg_portrait.jpg",
+      "scene": "match3_bg",
+      "variant": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 295034,
+      "prompt": "Magical berry forest clearing, giant strawberries/raspberries/blueberries framing the edges, golden morning sun rays, bokeh, calm open centre"
+    },
+    {
+      "file": "match3_bg_wide.jpg",
+      "scene": "match3_bg",
+      "variant": "wide",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 310659,
+      "prompt": "Magical berry forest clearing, giant strawberries/raspberries/blueberries framing the edges, golden morning sun rays, bokeh, calm open centre"
+    },
+    {
+      "file": "match3_map_portrait.jpg",
+      "scene": "match3_map",
+      "variant": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 392104,
+      "prompt": "Long winding dirt path from bottom to top through an enchanted forest with berry bushes, mushrooms, a stream and wooden bridge"
+    },
+    {
+      "file": "merge_bg_portrait.jpg",
+      "scene": "merge_bg",
+      "variant": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 318872,
+      "prompt": "Cozy Rhineland half-timbered courtyard, partly renovated with flower boxes, partly under scaffolding with crates and tools, warm sunset"
+    },
+    {
+      "file": "merge_bg_wide.jpg",
+      "scene": "merge_bg",
+      "variant": "wide",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 354048,
+      "prompt": "Cozy Rhineland half-timbered courtyard, partly renovated with flower boxes, partly under scaffolding with crates and tools, warm sunset"
+    },
+    {
+      "file": "snake_bg_portrait.jpg",
+      "scene": "snake_bg",
+      "variant": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 295408,
+      "prompt": "Top-down lush meadow, no horizon: grass with small flowers, clover and a few stones, even calm texture"
+    },
+    {
+      "file": "snake_bg_wide.jpg",
+      "scene": "snake_bg",
+      "variant": "wide",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 251544,
+      "prompt": "Top-down lush meadow, no horizon: grass with small flowers, clover and a few stones, even calm texture"
+    },
+    {
+      "file": "wordsearch_bg_portrait.jpg",
+      "scene": "wordsearch_bg",
+      "variant": "portrait",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 182050,
+      "prompt": "Sunny wildflower meadow with an open blank-paged book in the grass, butterflies, soft-focus background"
+    },
+    {
+      "file": "wordsearch_bg_wide.jpg",
+      "scene": "wordsearch_bg",
+      "variant": "wide",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 191530,
+      "prompt": "Sunny wildflower meadow with an open blank-paged book in the grass, butterflies, soft-focus background"
+    }
+  ]
+}
